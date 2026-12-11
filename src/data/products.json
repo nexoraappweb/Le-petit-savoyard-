@@ -1,0 +1,19 @@
+{"demo":true,
+"site":{"name":"CONSOL DÉPÔT","tagline":"Consoles, manettes et accessoires PlayStation","email":"","note":"Boutique en démonstration : produits, prix et stocks fictifs. Revendeur indépendant, non affilié à Sony."},
+"categories":[
+{"slug":"consoles","name":"Consoles","intro":"Les consoles PlayStation 5 du catalogue de démonstration."},
+{"slug":"manettes","name":"Manettes","intro":"Manettes DualSense pour PlayStation 5."},
+{"slug":"casques","name":"Casques","intro":"Casques sans fil pour jouer sur PlayStation."},
+{"slug":"accessoires","name":"Accessoires","intro":"Charge, rangement et supports."},
+{"slug":"bundles","name":"Bundles","intro":"Packs regroupant plusieurs produits."}],
+"products":[
+{"slug":"playstation-5-standard","name":"PlayStation 5 Standard","cat":"consoles","price":549,"stock":10,"desc":"Console PlayStation 5 avec lecteur de disques, livrée avec une manette DualSense."},
+{"slug":"playstation-5-slim","name":"PlayStation 5 Slim","cat":"consoles","price":499,"stock":10,"desc":"Version Slim de la PlayStation 5, avec lecteur de disques."},
+{"slug":"playstation-5-digital","name":"PlayStation 5 Digital Edition","cat":"consoles","price":449,"stock":10,"desc":"Console PlayStation 5 sans lecteur de disques : jeux en téléchargement uniquement."},
+{"slug":"playstation-5-pro","name":"PlayStation 5 Pro","cat":"consoles","price":799,"stock":3,"desc":"Console PlayStation 5 Pro, la version la plus performante de la gamme."},
+{"slug":"manette-dualsense","name":"Manette DualSense","cat":"manettes","price":69,"was":79,"stock":10,"desc":"Manette sans fil DualSense pour PlayStation 5."},
+{"slug":"casque-sans-fil","name":"Casque sans fil","cat":"casques","price":129,"was":159,"stock":10,"desc":"Casque audio sans fil compatible PlayStation."},
+{"slug":"station-de-charge","name":"Station de charge","cat":"accessoires","price":34,"stock":10,"desc":"Station pour recharger deux manettes DualSense."},
+{"slug":"support-vertical","name":"Support vertical","cat":"accessoires","price":29,"stock":10,"desc":"Support pour poser la console à la verticale."},
+{"slug":"bundle-duo","name":"Bundle Duo","cat":"bundles","price":599,"was":649,"stock":4,"desc":"Console et seconde manette réunies dans un même pack."},
+{"slug":"bundle-studio","name":"Bundle Studio","cat":"bundles","price":929,"stock":10,"desc":"Console, manette et casque réunis dans un même pack."}]}
