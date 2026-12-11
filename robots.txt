@@ -1,3 +1,0 @@
-User-agent: *
-Disallow: /
-# Démonstration : INDEXABLE=1 à la mise en production.
