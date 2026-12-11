@@ -1,4 +1,0 @@
-import {createServer} from 'node:http';import {readFileSync,existsSync,statSync} from 'node:fs';import {join,extname} from 'node:path';
-const T={'.html':'text/html;charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.xml':'application/xml','.txt':'text/plain'},B=process.env.BASE_PATH||'';
-createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]).replace(B,'')||'/';let f=join('dist',p);if(existsSync(f)&&statSync(f).isDirectory())f=join(f,'index.html');
-if(!existsSync(f)){r.writeHead(404,{'content-type':T['.html']});return r.end(readFileSync('dist/404.html'))}r.writeHead(200,{'content-type':T[extname(f)]||'application/octet-stream'});r.end(readFileSync(f))}).listen(process.env.PORT||4173,()=>console.log('http://localhost:'+(process.env.PORT||4173)+B+'/'));
