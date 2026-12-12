@@ -1,0 +1,83 @@
+/* polish.css : corrections d'affichage, chargé en dernier (après tous les styles d'index.html) */
+
+/* ===== Titre d'accueil mot par mot : le dégradé « background-clip:text » superposait tous les mots ===== */
+html body .hero h1[data-bxs]{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:#fff;filter:none;animation:none}
+.bxw{padding:.16em .05em .18em;margin:-.16em -.05em -.18em}
+
+/* ===== Flèches des carrousels : la classe .cn d'un ancien compteur y affichait un « 0 » ===== */
+html body .car>.cb::before{content:none}
+html body .car>.cb{margin:0;padding:0 0 .15rem;font:700 1.7rem/1 Manrope,sans-serif}
+html body .car>.cb:hover{background:#2388FB;border-color:#7FB9FC}
+
+/* ===== Carrousels courts (4 produits ou moins) : une seule rangée, plus de carte coupée ou de 3 + 1 ===== */
+@media(min-width:768px){
+html body .car.few .trk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));justify-items:center;gap:1.1rem;overflow:visible;flex-wrap:nowrap}
+html body .car.few .trk .pc{flex:none;width:100%;min-width:0;max-width:22rem}
+html body .car.few.duo .trk{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+html body .car.few.duo .trk .pc{max-width:27rem}
+}
+
+/* ===== Soulignement animé des titres centrés : centré lui aussi (il restait collé à gauche) ===== */
+html.bx-on main h2.bx-u[data-ul=c]::after{margin-inline:auto;transform-origin:center;background:linear-gradient(90deg,transparent,var(--ps2,#3290FB),transparent)}
+
+/* ===== Titres : lignes équilibrées, mots jamais coupés au milieu, pas de « : » orphelin ===== */
+html body #main h1,html body #main h2,html body #main h3,html body #main .sub,html body #main .lead{text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+html body #main p,html body #main li,html body #main blockquote{text-wrap:pretty;overflow-wrap:break-word}
+html body #main .xs .xside h2{font-size:clamp(1.9rem,3.3vw,2.7rem);line-height:1.06}
+html body #main .pinfo h1{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.04}
+html body #main .gdh h2,html body #main .cta2 h2{max-width:22ch;margin-inline:auto}
+
+/* ===== Bouton rouge « hot » : son reflet débordait hors du bouton ===== */
+html body #main .btn.hot{overflow:hidden}
+
+/* ===== Formulaire newsletter centré ===== */
+html body form[data-f=nl]{justify-content:center;max-width:36rem;margin-inline:auto}
+html body form[data-f=nl] .field{flex:1 1 14rem;min-width:0}
+
+/* ===== Page boutique : en-tête avec fil d'Ariane, rayons, compteur, aide ===== */
+html body .shh{display:grid;gap:.9rem;padding:clamp(1.3rem,4vw,2.2rem)}
+html body .shh .crumb{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font:700 .82rem Manrope,sans-serif;color:#9DB0CF}
+html body .shh .crumb a{color:#BFD7F5}html body .shh .crumb a:hover{color:#fff;text-decoration:underline}
+html body .shh .crumb b{color:#fff;font-weight:800}
+html body .shh .shm{position:relative;z-index:1;display:grid;gap:.5rem}
+html body #main .shh h1{margin:0;max-width:34ch;text-align:left;font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.04;filter:none;text-shadow:none}
+html body .shh .shm p{max-width:46rem;margin:0;font-size:1rem;line-height:1.5}
+html body .shh .shm .shu{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.4rem .8rem;margin:.3rem 0 0;padding:0;border:0;background:none;font-size:.9rem;text-align:left}
+html body .shh .shs{position:relative;z-index:1}
+html body .shp .fl{margin-top:.2rem}
+html body .shp .sbar{margin:.4rem 0 .8rem}
+.rcount{margin:.2rem 0 1.1rem;color:var(--mut);font-weight:700}.rcount b{color:#fff}
+.shg{margin-top:2.6rem}.shg:first-of-type{margin-top:1.2rem}
+.shgh{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem;margin-bottom:1.1rem}
+html body #main .shgh h2{margin:0;font-size:clamp(1.7rem,4vw,2.4rem)}
+html body #main .shgh h2::after{display:none}
+.shgn{color:var(--mut);font-weight:700;font-size:.9rem}
+.shgh .more{margin-left:auto}
+.shno{display:grid;gap:.8rem;justify-items:center;padding:2rem 1.2rem;text-align:center}
+.shno h3{font-size:1.3rem}.shno p{margin:0;max-width:34rem;color:var(--mut)}
+.shf{display:grid;gap:1.4rem;margin-top:3.2rem}
+.shf .pre{justify-content:center}
+.shfc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:clamp(1.2rem,3vw,1.8rem);border-radius:22px;background:linear-gradient(135deg,#0B2A66,#0A1B45 70%);border:1px solid #2B7BE655}
+.shfc h3{font-size:1.25rem;margin-bottom:.3rem}.shfc p{margin:0;color:#BFD7F5;max-width:32rem}
+@media(max-width:560px){.shfc .row{width:100%}.shfc .row .btn{flex:1 1 100%}.shgh .more{margin-left:0}}
+
+/* ===== Fiche produit : bandeau « Offre limitée » (le point d'alerte restait seul sur sa ligne) ===== */
+html body #main .pinfo .deal{display:block;text-align:left;line-height:1.55}
+html body #main .pinfo .deal .dot{display:inline-block;margin-right:.5rem;vertical-align:middle}
+html body #main .pinfo .deal .cd{display:inline-flex;vertical-align:middle;margin-left:.3rem}
+html body #main .pinfo .deal .cd span{color:#FFE3E5}
+
+/* ===== Page Offres (mobile) : la colonne de la grille s'élargissait à la largeur du carrousel et coupait titres et cartes ===== */
+html body .ofw{grid-template-columns:minmax(0,1fr)}
+html body .ofw>*{min-width:0;max-width:100%}
+
+/* ===== Boutique (mobile) : barre de recherche + tri empilées pour ne plus tronquer le champ ===== */
+@media(max-width:520px){
+html body .shp .sbar{grid-template-columns:minmax(0,1fr)}
+html body .shh .shm .shu{display:block;text-align:left;line-height:1.55}
+html body .shh .shm .shu .dot{display:inline-block;margin-right:.5rem;vertical-align:middle}
+html body .shh .shm .shu .cd{display:inline-flex;vertical-align:middle;margin-left:.3rem}
+}
+
+/* ===== Accueil (mobile) : la dernière tuile « univers » prend toute la largeur quand le nombre est impair ===== */
+@media(max-width:700px){html body .uni>.un:last-child:nth-child(odd){grid-column:1/-1}}
