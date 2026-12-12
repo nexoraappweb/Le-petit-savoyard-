@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin-connexion.html
-Disallow: /mon-compte.html
-
-Sitemap: https://VOTRE-DOMAINE.fr/sitemap.xml
