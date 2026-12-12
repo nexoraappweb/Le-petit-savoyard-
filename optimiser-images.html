@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alléger les images</title><meta name="robots" content="noindex"><meta name="theme-color" content="#04060D">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="assets/auth.css?v=2">
+<style>pre#log{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,monospace;background:#0008;border:1px solid #ffffff22;border-radius:12px;padding:.8rem;max-height:46vh;overflow:auto;margin:1rem 0}.row{display:flex;gap:.6rem;flex-wrap:wrap}</style></head>
+<body><main class="card-a wide"><a class="brand" href="index.html">CONSOL DÉPÔT</a>
+<span class="pill">Espace administrateur</span>
+<h1>Alléger les images du site</h1>
+<p>Les photos produits sont trop lourdes (PNG de plusieurs Mo) : la boutique fait planter le navigateur du téléphone. Cet outil les réduit (1200 px max), crée une petite vignette (520 px) pour chaque produit, puis met le site à jour. Une sauvegarde du contenu est faite avant.</p>
+<div class="row"><button class="btn" id="go" type="button" disabled>Analyser puis alléger</button><button class="btn" id="del" type="button" hidden>Supprimer les anciens fichiers</button></div>
+<p class="msg" id="st" role="status" aria-live="polite">Vérification de la connexion…</p>
+<pre id="log" hidden></pre>
+<p><a href="index.html#/admin">Retour à l’administration</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="assets/config.js"></script><script src="assets/cloud.js?v=2"></script>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),log=t=>{const l=$('#log');l.hidden=false;l.textContent+=t+'\n';l.scrollTop=l.scrollHeight},say=(t,ok=true)=>{const e=$('#st');e.textContent=t;e.className='msg '+(ok?'ok':'ko')};
+const X=window.CLOUD;if(!X){say('Service injoignable : recharge la page.',false);return}
+if(!await X.admin()){if(!X.user){location.replace('admin-connexion.html?next='+encodeURIComponent('optimiser-images.html'));return}say('Ce compte n’a pas les droits administrateur.',false);return}
+const sb=X.sb,RX=/\/storage\/v1\/object\/public\/([^/]+)\/(.+)$/,mo=n=>(n/1048576).toFixed(1)+' Mo';
+const webp=await new Promise(r=>{const c=document.createElement('canvas');c.width=c.height=1;c.toBlob(x=>r(!!x&&x.type==='image/webp'),'image/webp')});
+// Redimensionne : WebP si possible, sinon JPEG (photo pleine) ou PNG (détourée)
+async function enc(b,max){const im=await createImageBitmap(b);try{const big=Math.max(im.width,im.height);let k=Math.min(1,max/big);if(!webp&&b.type==='image/png')k=Math.min(k,max<700?max/big:1000/big);
+const w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(im,0,0,w,h);
+let clear=false;{const a=g.getImageData(0,0,w,h).data;for(let i=3;i<a.length;i+=4*7)if(a[i]<250){clear=true;break}}
+const type=webp?'image/webp':clear?'image/png':'image/jpeg',o=await new Promise(r=>c.toBlob(r,type,.85));c.width=c.height=0;return{blob:o,big,w,h}}finally{im.close&&im.close()}}
+const refs=C=>{const out=[],add=(o,k,max,id)=>{const v=o[k];if(typeof v==='string'&&RX.test(v))out.push({o,k,url:v,max,id})};
+(C.products||[]).forEach(p=>(p.images||[]).forEach((_,i)=>add(p.images,i,1200,p.id)));
+Object.keys(C.images||{}).forEach(k=>add(C.images,k,1600));
+Object.keys(C.bg||{}).forEach(k=>C.bg[k]&&add(C.bg[k],'i',2200));
+(C.lists?.Avis||[]).forEach(r=>add(r,3,1000));return out};
+say('Connecté en administrateur. Prêt.');$('#go').disabled=false;
+let old=[];
+$('#go').onclick=async()=>{$('#go').disabled=true;old=[];$('#log').textContent='';
+try{
+const r=await sb.from('site_content').select('value').eq('key','content').maybeSingle();if(r.error)throw r.error;const C=r.data?.value;if(!C)throw new Error('Contenu introuvable');
+log('Sauvegarde du contenu actuel…');
+const bk='backup-'+new Date().toISOString().replace(/[:.]/g,'-');{const e=(await sb.from('site_content').upsert({key:bk,value:C})).error;if(e)throw new Error('Sauvegarde impossible : '+e.message)}
+log('Sauvegarde : '+bk);
+const R=refs(C),map=new Map(),first=new Map();(C.products||[]).forEach(p=>{const u=p.images?.[0];if(u&&!p.thumb&&RX.test(u))first.set(u,[...(first.get(u)||[]),p])});let before=0,after=0,n=0,skipped=0,th=0;const uniq=[...new Set(R.map(x=>x.url))];
+log(uniq.length+' images à examiner (envoi un par un, ne ferme pas la page)');
+for(const url of uniq){n++;say(`Image ${n} / ${uniq.length}…`);
+ try{const m=url.match(RX),bkt=m[1],max=R.find(x=>x.url===url).max;
+ const b=await fetch(url).then(x=>{if(!x.ok)throw new Error('HTTP '+x.status);return x.blob()});before+=b.size;
+ if(!/^image\/(png|jpeg|webp)$/.test(b.type)){after+=b.size;skipped++;continue}
+ if(first.has(url)){try{const t=await enc(b,520),tu=await X.up(bkt,t.blob,'thumb');first.get(url).forEach(p=>p.thumb=tu);th++;log(`✓ vignette ${first.get(url)[0].id} : ${mo(t.blob.size)}`)}catch(e){log('✗ vignette : '+(e.message||e))}}
+ const o=await enc(b,max);
+ if(o.blob&&o.blob.size<b.size*.85){const u=await X.up(bkt,o.blob,'opt');map.set(url,u);old.push([bkt,decodeURIComponent(m[2])]);after+=o.blob.size;log(`✓ ${m[2].split('/').slice(-2).join('/')} : ${mo(b.size)} → ${mo(o.blob.size)} (${o.w}×${o.h})`)}
+ else{after+=b.size;skipped++}
+ }catch(e){log('✗ '+url.split('/').slice(-2).join('/')+' : '+(e.message||e));skipped++}}
+R.forEach(x=>{const u=map.get(x.url);if(u)x.o[x.k]=u});
+(C.products||[]).forEach(p=>{if(p.thumb&&p.images?.[0])p.thumbOf=p.images[0]});
+say('Enregistrement du site…');
+const e=(await sb.from('site_content').upsert({key:'content',value:C})).error;if(e)throw new Error('Enregistrement impossible : '+e.message);
+log(`\nTerminé. Avant : ${mo(before)} → après : ${mo(after)}. ${map.size} images allégées, ${th} vignettes.`);
+say('Terminé ✓ Recharge le site (tire la page vers le bas) pour voir le résultat.');
+if(old.length){$('#del').hidden=false}
+}catch(e){say('Échec : '+(e.message||e),false);log('✗ '+(e.stack||e));$('#go').disabled=false}};
+$('#del').onclick=async()=>{if(!old.length)return;$('#del').disabled=true;try{const by={};old.forEach(([b,p])=>(by[b]??=[]).push(p));let k=0;for(const b in by)for(let i=0;i<by[b].length;i+=50){const {error}=await sb.storage.from(b).remove(by[b].slice(i,i+50));if(error)throw error;k+=by[b].slice(i,i+50).length}
+log(k+' anciens fichiers supprimés.');say('Anciens fichiers supprimés ✓');old=[];$('#del').hidden=true}catch(e){say('Suppression impossible : '+(e.message||e),false);$('#del').disabled=false}};
+})();
+</script></body></html>
