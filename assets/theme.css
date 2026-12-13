@@ -1,0 +1,37 @@
+/* Thème : dégradés bleu PlayStation + blanc. Le rouge reste réservé aux promos et aux stocks limités.
+   Les couleurs choisies dans Admin > Fonds passent toujours par-dessus ces dégradés. */
+:root{--ps-night:#020A1C;--ps-deep:#04163B;--ps-mid:#06317A;--ps-blue:#0462CD;--ps-bright:#3290FB;--white:#F3F7FF;--promo:#FF1A2B}
+html,body{background:#020A1C}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(60% 45% at 88% 0%,#0A72E866,transparent 70%),radial-gradient(50% 40% at 0% 40%,#0462CD55,transparent 70%),radial-gradient(55% 45% at 100% 92%,#3290FB33,transparent 70%),linear-gradient(180deg,#041433 0%,#06296A 50%,#041A46 100%)}
+section[data-bg]{box-shadow:inset 0 1px 0 #FFFFFF14}
+/* blocs bleu clair : de la nuit vers le bleu PlayStation, reflet blanc en haut à gauche */
+section[data-bg="Vidéo"],section[data-bg="Ventes"],section[data-bg="Bundles"],section[data-bg="Engagements"],section[data-bg="FAQ"]{
+ background:radial-gradient(70% 80% at 12% 0%,#FFFFFF1A,transparent 62%),radial-gradient(60% 70% at 100% 100%,#3290FB40,transparent 65%),linear-gradient(165deg,#04163B 0%,#06317A 55%,#0462CD 135%)}
+/* blocs bleu nuit : halos bleus doux */
+section[data-bg="Consoles"],section[data-bg="Accessoires"],section[data-bg="Pourquoi"],section[data-bg="Avis"],section[data-bg="Newsletter"]{
+ background:radial-gradient(60% 70% at 90% 0%,#0A72E85A,transparent 65%),radial-gradient(55% 60% at 0% 100%,#0462CD4D,transparent 65%),linear-gradient(200deg,#04204F 0%,#06317A 55%,#041B45 100%)}
+/* promos, stocks limités, bandeau d'offre : rouge */
+section[data-bg="Offres"],section[data-bg="CTA"],section[data-bg="Dernières"],section[data-bg="Promos"]{
+ background:radial-gradient(70% 90% at 50% 0%,#FF1A2B59,transparent 65%),radial-gradient(60% 80% at 100% 100%,#FF1A2B38,transparent 60%),linear-gradient(180deg,#14040A 0%,#38060F 60%,#10040A 100%)}
+section[data-bg="Hero"]{background:radial-gradient(ellipse at 75% 40%,#0A72E8CC,transparent 55%),radial-gradient(ellipse at 8% 100%,#3290FB4D,transparent 50%),linear-gradient(#000614,#021E53 85%,#033084)}
+.hero::after{display:none}
+#ft[data-bg="Pied"]{background:radial-gradient(60% 80% at 50% 0%,#0462CD40,transparent 70%),linear-gradient(180deg,#06173A,#020817)}
+/* bandeau chiffres clés */
+section.kx{background:linear-gradient(90deg,#04163B,#06317A 50%,#04163B)}
+/* catégories supplémentaires (Manettes, Casques…) : alternance nuit / bleu */
+section.sec.s2[data-bg]:not(:is([data-bg="Consoles"],[data-bg="Ventes"],[data-bg="Accessoires"],[data-bg="Bundles"],[data-bg="Offres"],[data-bg="CTA"],[data-bg="Dernières"],[data-bg="Promos"])){
+ background:radial-gradient(60% 70% at 90% 0%,#0A72E85A,transparent 65%),radial-gradient(55% 60% at 0% 100%,#0462CD4D,transparent 65%),linear-gradient(200deg,#04204F 0%,#06317A 55%,#041B45 100%)}
+section.sec.s2[data-bg]:not(:is([data-bg="Consoles"],[data-bg="Ventes"],[data-bg="Accessoires"],[data-bg="Bundles"],[data-bg="Offres"],[data-bg="CTA"],[data-bg="Dernières"],[data-bg="Promos"])):nth-of-type(even){
+ background:radial-gradient(70% 80% at 12% 0%,#FFFFFF1A,transparent 62%),radial-gradient(60% 70% at 100% 100%,#3290FB40,transparent 65%),linear-gradient(165deg,#04163B 0%,#06317A 55%,#0462CD 135%)}
+/* pied de page : bloc intérieur en dégradé au lieu du noir */
+html body #ft[data-bg] .fz{background:radial-gradient(60% 80% at 50% 0%,#0462CD40,transparent 70%),linear-gradient(180deg,#06173A,#020817)}
+/* stock limité : accents rouges */
+#main .sec.last[data-bg="Dernières"]{--ac:#FF1A2B;--ag:#FF1A2B55}
+/* accueil : bandeau du haut et bande de garanties en dégradé bleu */
+html body section.hero[data-bg="Hero"]{background:radial-gradient(ellipse at 75% 40%,#0A72E8CC,transparent 55%),radial-gradient(ellipse at 8% 100%,#3290FB4D,transparent 50%),linear-gradient(#020C26,#04246B 70%,#0548B4)}
+html body section.tbd[data-bg="Garanties"]{background:radial-gradient(60% 80% at 15% 0%,#FFFFFF14,transparent 62%),linear-gradient(165deg,#052A6B,#073A8F 60%,#04204F)}
+/* page Offres : carte code promo teintée marine */
+section.ofc{background:linear-gradient(145deg,#0B2A66,#06173A)}
+/* le dégradé de page (body::before) doit rester visible : le corps du document ne porte plus de fond propre */
+html body{background:transparent}
