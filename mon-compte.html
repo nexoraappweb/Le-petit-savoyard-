@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon compte | CONSOL DÉPÔT</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0A0A0E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/auth.css?v=3"><link rel="stylesheet" href="assets/css/cd-ds.css?v=20261214"></head>
+<body class="cd-auth" data-page="account"><main class="card-a wide"><a class="brand" href="index.html" data-brand>CONSOL DÉPÔT</a>
+<header class="mhd"><i class="mav" id="mav" aria-hidden="true">·</i><div><p class="mk">Mon compte</p><h1 id="hi">Bonjour</h1><p id="who">Chargement…</p></div></header>
+<div id="app" hidden>
+<nav class="mqa" aria-label="Raccourcis"><a class="btn" href="index.html#/boutique">Continuer mes achats</a><a href="index.html#/suivi">Suivre un colis</a><a href="index.html#/compte">Mon espace client</a></nav>
+<section class="msec"><h2>Mes commandes</h2><p class="sm">Le statut de chaque commande se met à jour en direct, sans recharger la page.</p><ul class="list" id="orders"></ul></section>
+<section class="msec"><h2>Mes informations</h2><p class="sm">Ton nom et ton téléphone, pour qu’on puisse te joindre au sujet de tes commandes.</p><form id="fp"><label>Nom complet<input class="field" name="name" autocomplete="name" required></label><label>Téléphone<input class="field" name="phone" type="tel" autocomplete="tel"></label><label class="check"><input type="checkbox" name="mkt"><span>Je souhaite recevoir les offres et nouveautés par e-mail.</span></label><button class="btn" type="submit">Enregistrer mes informations</button><p class="msg" role="status" aria-live="polite"></p></form></section>
+<details class="msec"><summary>Connexion et sécurité</summary><h3>Changer d’adresse e-mail</h3><form id="fe"><label>Nouvelle adresse e-mail<input class="field" name="email" type="email" autocomplete="email" required></label><button class="btn" type="submit">Changer mon e-mail</button><p class="msg" role="status" aria-live="polite"></p></form><h3>Changer de mot de passe</h3><form id="fw"><label>Nouveau mot de passe<span class="pw"><input class="field" name="password" type="password" autocomplete="new-password" required minlength="8"><button type="button" class="eye" data-eye>Afficher</button></span></label><label>Confirmer<span class="pw"><input class="field" name="confirm" type="password" autocomplete="new-password" required minlength="8"><button type="button" class="eye" data-eye>Afficher</button></span></label><button class="btn" type="submit">Modifier le mot de passe</button><p class="msg" role="status" aria-live="polite"></p></form></details>
+<div class="row"><button class="btn ghost" id="out" type="button" style="width:auto;margin:0">Se déconnecter</button><a class="btn ghost" id="adm" href="index.html#/admin" style="width:auto;margin:0" hidden>Administration</a></div>
+<section class="msec mdz"><h2>Supprimer mon compte</h2><p class="sm">Action définitive. Tes commandes déjà passées sont conservées, sans lien avec ton compte.</p><button class="btn danger" id="del" type="button">Supprimer mon compte</button><p class="msg" id="dm" role="status" aria-live="polite"></p></section></div>
+</main>
+<script src="assets/vendor/supabase-2.45.4.js"></script>
+<script src="assets/config.js"></script><script src="assets/auth.js?v=4"></script></body></html>
