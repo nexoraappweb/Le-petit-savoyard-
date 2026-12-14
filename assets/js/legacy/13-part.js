@@ -1,0 +1,4 @@
+
+/* v20 : agrandir les photos d’avis, aller aux avis depuis la note */
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){const im=z.querySelector('img');if(!im)return;e.preventDefault();const o=document.createElement('div');o.className='lbx';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML='<img alt=""><button type="button" aria-label="Fermer">×</button>';o.querySelector('img').src=im.src;o.querySelector('img').alt=im.alt;const x=()=>{o.remove();removeEventListener('keydown',k)},k=ev=>{if(ev.key==='Escape')x()};o.addEventListener('click',x);addEventListener('keydown',k);document.body.appendChild(o);o.querySelector('button').focus();return}
+const t=e.target.closest('[data-scr]');if(t){const n=document.getElementById(t.dataset.scr);n&&n.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}});
