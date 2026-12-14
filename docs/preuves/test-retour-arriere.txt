@@ -1,0 +1,14 @@
+lignes : avant 315 · refonte 176 · après retour 321
+différences avant/refonte : 179
+différences avant/après retour arrière :
+46a47
+> FUNC|request_withdrawal(p_number text, p_token text, p_email text, p_name text, p_scope text, p_details text)|0a584841fd90a59ccf1c348f0a944b2d|anon=true|authenticated=true|service_role=true
+260a262
+> GRANT|withdrawals|authenticated|SELECT
+273a276
+> POL|public.email_outbox|email_outbox_admin_read|PERMISSIVE|{authenticated}|SELECT|is_admin()|
+299a303,305
+> POL|public.stripe_events|stripe_events_admin_read|PERMISSIVE|{authenticated}|SELECT|is_admin()|
+> POL|public.withdrawals|withdrawals_admin_read|PERMISSIVE|{authenticated}|SELECT|is_admin()|
+> POL|public.withdrawals|withdrawals_admin_update|PERMISSIVE|{authenticated}|UPDATE|is_admin()|is_admin()
+Contrôle complémentaire après retour arrière (rôle anon) : create_order OK, lecture du contenu OK — l'ancien site fonctionne.
