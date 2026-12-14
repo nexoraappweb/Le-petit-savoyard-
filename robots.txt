@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Espaces privés et pages de compte : jamais indexés.
+# La protection réelle est assurée par l'authentification Supabase, pas par ce fichier.
+Disallow: /admin.html
+Disallow: /admin-connexion.html
+Disallow: /mon-compte.html
+Disallow: /connexion.html
+Disallow: /inscription.html
+Disallow: /mot-de-passe-oublie.html
+Disallow: /nouveau-mot-de-passe.html
+Disallow: /confirmation.html
+
+Sitemap: https://consoledepot.fr/sitemap.xml
