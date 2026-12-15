@@ -1,0 +1,8 @@
+{
+  "name": "consol-depot-tests-fonctions",
+  "private": true,
+  "type": "module",
+  "description": "Tests d'intégration des fonctions Edge (base PostgreSQL locale + faux Stripe/Resend)",
+  "scripts": { "test": "node --test functions.test.mjs" },
+  "dependencies": { "pg": "^8.13.0" }
+}
