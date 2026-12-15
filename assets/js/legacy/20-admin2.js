@@ -187,3 +187,116 @@ document.addEventListener('click', (e) => {
 /* Le logo personnalisé doit survivre à chaque re-rendu de page. */
 addEventListener('hashchange', () => setTimeout(cdAppliquerLogo, 60));
 addEventListener('load', () => setTimeout(cdAppliquerLogo, 120));
+
+/* ---------- Onglet « Bandes images » ----------
+   Les trois photographies intercalées entre les sections de l'accueil. Pour chacune :
+   remplacer l'image, régler son cadrage vertical (une photo verticale recadrée en bandeau
+   coupe souvent au mauvais endroit) et sa hauteur. Tout est enregistré dans le contenu du
+   site, donc partagé avec les visiteurs comme n'importe quel autre texte ou image. */
+const CD_BANDES = [
+  { n: 1, ou: 'après « Tout l’univers PlayStation »', def: 'assets/img/bande-dualsense.jpg' },
+  { n: 2, ou: 'après « Pourquoi nous »',              def: 'assets/img/bande-rayon-manettes.jpg' },
+  { n: 3, ou: 'après la FAQ',                          def: 'assets/img/bande-setup.jpg' },
+];
+const cdBandeSrc = (n) => (C.images && C.images['Bande ' + n]) || CD_BANDES[n - 1].def;
+const cdBandeCad = (n) => { const v = parseFloat(T('Bande ' + n + ' cadrage')); return isFinite(v) ? Math.min(100, Math.max(0, v)) : 50; };
+const cdBandeHau = (n) => { const v = parseFloat(T('Bande ' + n + ' hauteur')); return isFinite(v) && v > 0 ? Math.min(40, Math.max(5, v)) : 0; };
+const cdBandeZoom = (n) => { const v = parseFloat(T('Bande ' + n + ' zoom')); return isFinite(v) && v >= 100 ? Math.min(300, v) : 100; };
+
+const bandesTab = () => `<p class="card">Les trois photos qui coupent les longs passages de texte sur la page d’accueil.
+    Choisis l’image, puis fais glisser le cadrage jusqu’à ce que le sujet tombe bien : une photo verticale
+    recadrée en bandeau coupe souvent au mauvais endroit.</p>`
+  + CD_BANDES.map(({ n, ou, def }) => {
+    const src = cdBandeSrc(n), cad = cdBandeCad(n), hau = cdBandeHau(n), zm = cdBandeZoom(n);
+    const perso = src !== def;
+    return `<section class="card dc" data-cdb="${n}">
+      <h3>Bande ${n} <span class="note" style="font-weight:400">— ${esc(ou)}</span></h3>
+      <div class="cd-bande-vue"><img src="${esc(src)}" alt="Aperçu de la bande ${n}"
+        style="object-position:50% ${cad}%;height:${hau ? hau + 'rem' : '9rem'};transform-origin:50% ${cad}%;transform:${zm > 100 ? 'scale(' + (zm / 100) + ')' : 'none'}"></div>
+      <label>Cadrage vertical <b data-cdb-val="${n}">${cad} %</b>
+        <input type="range" min="0" max="100" step="1" value="${cad}" data-cds="bande-cadrage" data-n="${n}" class="field"></label>
+      <label>Hauteur affichée <b data-cdb-hau="${n}">${hau ? hau + ' rem' : 'automatique'}</b>
+        <input type="range" min="0" max="30" step="1" value="${hau}" data-cds="bande-hauteur" data-n="${n}" class="field"></label>
+      <label>Zoom <b data-cdb-zoom="${n}">${zm} %</b>
+        <input type="range" min="100" max="300" step="5" value="${zm}" data-cds="bande-zoom" data-n="${n}" class="field"></label>
+      <p class="note">Hauteur à 0 : le site choisit lui-même selon la taille de l’écran. Zoom à 100 % : image entière.</p>
+      <div class="row">
+        <label class="chip">Remplacer l’image<input type="file" accept="image/*" hidden data-cds="bande-fichier" data-n="${n}"></label>
+        ${perso ? `<button class="chip" data-cds="bande-reset" data-n="${n}">Remettre la photo d’origine</button>` : ''}
+      </div>
+      <p class="note" data-cdb-etat="${n}">${perso ? 'Photo personnalisée.' : 'Photo livrée avec le site.'}</p>
+    </section>`;
+  }).join('');
+
+/* Aperçu immédiat pendant qu'on fait glisser les curseurs */
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (!t || !t.dataset || !t.dataset.cds) return;
+  const n = Number(t.dataset.n);
+  const sec = document.querySelector(`[data-cdb="${n}"]`);
+  if (!sec) return;
+  const img = sec.querySelector('.cd-bande-vue img');
+  if (t.dataset.cds === 'bande-cadrage') {
+    const v = Number(t.value);
+    img.style.objectPosition = '50% ' + v + '%';
+    const b = sec.querySelector(`[data-cdb-val="${n}"]`); if (b) b.textContent = v + ' %';
+  }
+  if (t.dataset.cds === 'bande-hauteur') {
+    const v = Number(t.value);
+    img.style.height = v ? v + 'rem' : '9rem';
+    const b = sec.querySelector(`[data-cdb-hau="${n}"]`); if (b) b.textContent = v ? v + ' rem' : 'automatique';
+  }
+  if (t.dataset.cds === 'bande-zoom') {
+    const v = Number(t.value);
+    img.style.transformOrigin = '50% ' + (sec.querySelector('[data-cds="bande-cadrage"]')?.value || 50) + '%';
+    img.style.transform = v > 100 ? 'scale(' + (v / 100) + ')' : 'none';
+    const b = sec.querySelector(`[data-cdb-zoom="${n}"]`); if (b) b.textContent = v + ' %';
+  }
+});
+
+/* Enregistrement quand on relâche le curseur, et remplacement de l'image */
+document.addEventListener('change', async (e) => {
+  const t = e.target;
+  if (!t || !t.dataset || !t.dataset.cds) return;
+  const n = Number(t.dataset.n);
+  if (t.dataset.cds === 'bande-cadrage' || t.dataset.cds === 'bande-hauteur' || t.dataset.cds === 'bande-zoom') {
+    const suffixe = { 'bande-cadrage': ' cadrage', 'bande-hauteur': ' hauteur', 'bande-zoom': ' zoom' }[t.dataset.cds];
+    const cle = 'Bande ' + n + suffixe;
+    C.texts[cle] = String(Number(t.value));
+    if (typeof save === 'function') save();
+    if (window.cdMajBandes) cdMajBandes();
+    return;
+  }
+  if (t.dataset.cds === 'bande-fichier' && t.files && t.files[0]) {
+    const etat = document.querySelector(`[data-cdb-etat="${n}"]`);
+    const f = t.files[0];
+    if (!/^image\//.test(f.type)) { if (etat) etat.textContent = 'Ce fichier n’est pas une image.'; return; }
+    if (f.size > 6 * 1024 * 1024) { if (etat) etat.textContent = 'Image trop lourde : 6 Mo maximum.'; return; }
+    if (etat) etat.textContent = 'Envoi en cours…';
+    try {
+      let url;
+      if (window.CLOUD && CLOUD.is && CLOUD.up) url = await CLOUD.up('site', f, 'bandes');
+      else url = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(f); });
+      C.images = C.images || {};
+      C.images['Bande ' + n] = url;
+      if (typeof save === 'function') save();
+      if (window.cdMajBandes) cdMajBandes();
+      if (typeof route === 'function') route();
+    } catch (err) {
+      if (etat) etat.textContent = 'Envoi impossible : ' + (err && err.message ? err.message : 'erreur inconnue');
+    }
+  }
+});
+
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-cds="bande-reset"]') : null;
+  if (!b) return;
+  const n = Number(b.dataset.n);
+  if (C.images) delete C.images['Bande ' + n];
+  delete C.texts['Bande ' + n + ' cadrage'];
+  delete C.texts['Bande ' + n + ' hauteur'];
+  delete C.texts['Bande ' + n + ' zoom'];
+  if (typeof save === 'function') save();
+  if (window.cdMajBandes) cdMajBandes();
+  if (typeof route === 'function') route();
+});

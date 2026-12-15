@@ -57,7 +57,8 @@ function claims(req: Request): { sub?: string; email?: string } {
 }
 
 const keyKind = (k: string) => !k ? "absente" : /^sk_live_/.test(k) ? "secrète live" : /^rk_live_/.test(k) ? "restreinte live"
-  : /^sk_test_/.test(k) ? "secrète TEST" : /^rk_test_/.test(k) ? "restreinte TEST" : "format inconnu";
+  : /^sk_test_/.test(k) ? "secrète TEST" : /^rk_test_/.test(k) ? "restreinte TEST"
+  : `format inconnu (commence par « ${k.slice(0, 3)} », ${k.length} caractères)`;
 
 async function webhookState(key: string, url: string) {
   if (!key) return { verifie: false };
@@ -108,6 +109,14 @@ export async function handler(req: Request): Promise<Response> {
         return out(200, {
           stripe_live: { cle: keyKind(live), secret_webhook: Boolean(env("STRIPE_WEBHOOK_SECRET")), webhook: await webhookState(live, hookUrl) },
           stripe_test: { cle: keyKind(test), secret_webhook: Boolean(testWh), webhook: await webhookState(test, hookUrl) },
+          secrets_lus: {
+            STRIPE_SECRET_KEY: live.length, STRIPE_TEST_SECRET_KEY: test.length,
+            STRIPE_WEBHOOK_SECRET: env("STRIPE_WEBHOOK_SECRET").length,
+            STRIPE_TEST_WEBHOOK_SECRET: env("STRIPE_TEST_WEBHOOK_SECRET").length,
+            SITE_ORIGINS: env("SITE_ORIGINS").length,
+            RESEND_API_KEY: env("RESEND_API_KEY").length, BREVO_API_KEY: env("BREVO_API_KEY").length,
+            EMAIL_FROM: env("EMAIL_FROM").length,
+          },
           email: {
             fournisseur: env("RESEND_API_KEY") ? "Resend" : env("BREVO_API_KEY") ? "Brevo" : "aucun",
             expediteur: env("EMAIL_FROM") || null,
@@ -118,7 +127,23 @@ export async function handler(req: Request): Promise<Response> {
       }
       case "setup_test_webhook": {
         const test = env("STRIPE_TEST_SECRET_KEY");
-        if (!/^(sk|rk)_test_/.test(test)) return out(409, { error: "cle_test_absente" });
+        // Message précis : « clé absente » et « clé au mauvais format » n'ont pas le même remède,
+        // et sans distinction le propriétaire cherche au mauvais endroit. On n'expose que le
+        // préfixe de type (sk_, pk_, rk_) et la longueur : aucune matière secrète ne sort d'ici.
+        if (!test) {
+          return out(409, { error: "cle_test_absente", detail:
+            "La fonction ne lit aucune valeur pour STRIPE_TEST_SECRET_KEY. Trois causes possibles : " +
+            "le secret n'existe pas ; son nom diffère (il doit s'écrire exactement STRIPE_TEST_SECRET_KEY, " +
+            "en majuscules avec des tirets bas) ; ou il a été ajouté sur un autre projet Supabase." });
+        }
+        if (!/^(sk|rk)_test_/.test(test)) {
+          return out(409, { error: "cle_test_format", detail:
+            `Le secret existe bien (${test.length} caractères) mais il ne commence pas par sk_test_ ni rk_test_. ` +
+            `Il commence par « ${test.slice(0, 3)} ». Rappel : la clé publiable (pk_test_) et la clé live ` +
+            `(sk_live_) ne conviennent pas ici — il faut la clé SECRÈTE du mode TEST, dans Stripe > ` +
+            `Développeurs > Clés d'API, en ayant basculé l'interrupteur « Mode test ». ` +
+            `Vérifie aussi qu'aucun espace ni guillemet ne traîne autour de la valeur.` });
+        }
         const list = await stripe(test, "GET", "/webhook_endpoints?limit=100");
         for (const w of (list.data ?? []).filter((w: Json) => w.url === hookUrl)) await stripe(test, "DELETE", `/webhook_endpoints/${w.id}`);
         const ep = await stripe(test, "POST", "/webhook_endpoints", {

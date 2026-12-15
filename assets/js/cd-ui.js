@@ -488,26 +488,70 @@
 
   /* Respirations visuelles : trois blocs de texte s'enchaînaient sans la moindre image
      (Univers 1 609 caractères, Pourquoi nous 1 141, FAQ 2 081). On intercale de vraies
-     photographies, seules, sans texte par-dessus : le regard se repose, puis la lecture repart.
-     Les images viennent de la boutique elle-même et sont servies depuis le site (donc mises en
-     cache par GitHub Pages), recompressées de 450 à 240 Ko. */
+     photographies, seules, sans texte par-dessus.
+     Chaque bande est réglable depuis l'administration (onglet « Bandes images ») :
+     - l'image elle-même, remplaçable           -> C.images['Bande 1'…'Bande 3']
+     - le cadrage vertical, de 0 à 100 %         -> texte « Bande N cadrage »
+     - la hauteur affichée, en rem               -> texte « Bande N hauteur »
+     Sans réglage, on retombe sur les valeurs livrées avec le site. */
   const RESPIRE = [
     { apres: 'Univers',  img: 'assets/img/bande-dualsense.jpg',      alt: 'Manette DualSense PlayStation 5 en gros plan' },
     { apres: 'Pourquoi', img: 'assets/img/bande-rayon-manettes.jpg', alt: 'Rayon de manettes DualSense dans la boutique' },
     { apres: 'FAQ',      img: 'assets/img/bande-setup.jpg',          alt: 'Installation de jeu avec une PlayStation 5' },
   ];
+  // Réglages d'une bande : ce que l'administration a enregistré, sinon la valeur d'origine.
+  function bandeReglages(n) {
+    const d = RESPIRE[n];
+    const c = g('C');
+    const src = (c && c.images && c.images['Bande ' + (n + 1)]) || d.img;
+    const cad = parseFloat(txt('Bande ' + (n + 1) + ' cadrage'));
+    const haut = parseFloat(txt('Bande ' + (n + 1) + ' hauteur'));
+    const zoom = parseFloat(txt('Bande ' + (n + 1) + ' zoom'));
+    return {
+      src,
+      alt: d.alt,
+      cadrage: isFinite(cad) ? Math.min(100, Math.max(0, cad)) : 50,
+      hauteur: isFinite(haut) && haut > 0 ? Math.min(40, Math.max(5, haut)) : 0,
+      zoom: isFinite(zoom) && zoom >= 100 ? Math.min(300, zoom) : 100,
+    };
+  }
+  function appliquerBande(img, r) {
+    if (img.getAttribute('src') !== r.src) img.setAttribute('src', r.src);
+    img.setAttribute('alt', r.alt);
+    img.style.objectPosition = '50% ' + r.cadrage + '%';
+    img.style.height = r.hauteur ? r.hauteur + 'rem' : '';
+    // Le zoom agrandit l'image dans son cadre : le débordement est masqué par la section.
+    // L'origine suit le cadrage, sinon zoomer déplacerait le sujet hors du bandeau.
+    img.style.transformOrigin = '50% ' + r.cadrage + '%';
+    img.style.transform = r.zoom > 100 ? 'scale(' + (r.zoom / 100) + ')' : '';
+  }
   function homeRespire(m) {
-    RESPIRE.forEach((r, n) => {
-      const s = secByBg(m, r.apres);
-      if (!s || s.nextElementSibling?.classList.contains('cdx-resp')) return;
+    RESPIRE.forEach((d, n) => {
+      const s = secByBg(m, d.apres);
+      if (!s) return;
+      const r = bandeReglages(n);
+      const voisine = s.nextElementSibling;
+      // La bande existe déjà : on la met à jour au lieu de la recréer, pour que les réglages
+      // enregistrés dans l'administration s'appliquent immédiatement.
+      if (voisine && voisine.classList.contains('cdx-resp')) {
+        const i = voisine.querySelector('img');
+        if (i) appliquerBande(i, r);
+        return;
+      }
       const bloc = D.createElement('section');
       bloc.className = 'cdx-resp cd-reveal';
       bloc.dataset.cdxResp = String(n);
       bloc.setAttribute('aria-hidden', 'true');
-      bloc.innerHTML = '<img src="' + esc(r.img) + '" alt="' + esc(r.alt) + '" loading="lazy" decoding="async">';
+      const i = D.createElement('img');
+      i.loading = 'lazy';
+      i.decoding = 'async';
+      appliquerBande(i, r);
+      bloc.appendChild(i);
       s.insertAdjacentElement('afterend', bloc);
     });
   }
+  // L'administration appelle cette fonction après un réglage, sans recharger la page.
+  W.cdMajBandes = () => { const m = main(); if (m) homeRespire(m); };
 
   function enhanceHome(m) {
     homeHero(m); homeTrust(m); homeUnivers(m); homeRails(m); homeProof(m); homeFinal(m);
