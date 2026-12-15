@@ -1546,3 +1546,9 @@ body:has(.cdx-buybar.cdx-on) #cbfab{bottom:calc(5.6rem + env(safe-area-inset-bot
   body:has(.cbar) #ckre,
   body:has(.cdx-buybar.cdx-on) #ckre{bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
 }
+
+/* ---------- 62. Lien « Voir toute la boutique PlayStation » : caché à l'écran, conservé pour Google ----------
+   Le lien reste dans la page (il sert à l'indexation et aux lecteurs d'écran) mais n'est plus visible par les clients.
+   Pour le réafficher : supprimer ce bloc. */
+#cd-acces{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;padding:0 !important;
+  overflow:hidden !important;clip:rect(0,0,0,0) !important;clip-path:inset(50%) !important;white-space:nowrap !important;border:0 !important}
