@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Console d’administration | CONSOL DÉPÔT</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0A0A0E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/cd-ds.css?v=20261214">
+<link rel="stylesheet" href="assets/css/cd-admin.css?v=20261214">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png"></head>
+<body class="cd-admin">
+<a class="cd-sr" href="#adm-main">Aller au contenu</a>
+<header class="adm-top">
+  <a class="adm-brand" href="index.html">CONSOL <span>DÉPÔT</span></a>
+  <span class="adm-pill">Console</span>
+  <nav class="adm-links" aria-label="Raccourcis"><a href="index.html#/admin">Contenus, produits et images</a><a href="index.html" target="_blank" rel="noopener">Voir la boutique</a><button class="chip" id="adm-logout" type="button">Se déconnecter</button></nav>
+</header>
+<div class="adm-shell">
+  <nav class="adm-tabs" role="tablist" aria-label="Sections de la console">
+    <button role="tab" data-tab="dash" aria-selected="true">Tableau de bord</button>
+    <button role="tab" data-tab="orders">Commandes</button>
+    <button role="tab" data-tab="emails">E-mails</button>
+    <button role="tab" data-tab="test">Paiement test 0,50 €</button>
+    <button role="tab" data-tab="studio">Studio de l’accueil</button>
+    <button role="tab" data-tab="reviews">Avis</button>
+    <button role="tab" data-tab="messages">Messages</button>
+    <button role="tab" data-tab="settings">Réglages</button>
+  </nav>
+  <main id="adm-main" class="adm-main" tabindex="-1"><p class="cd-note">Chargement…</p></main>
+</div>
+<div class="adm-toast" id="adm-toast" role="status" aria-live="polite"></div>
+<script src="assets/vendor/supabase-2.45.4.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/js/cd-admin.js?v=20261214" defer></script>
+</body></html>
