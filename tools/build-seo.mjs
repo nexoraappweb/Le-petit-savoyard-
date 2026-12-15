@@ -61,7 +61,7 @@ function page({ rel, title, description, canonical, body, jsonld, ogImage, noind
 <meta name="theme-color" content="#0A0A0E"><meta property="og:type" content="website"><meta property="og:site_name" content="CONSOL DÉPÔT"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(ogImage || SITE + "assets/og-image.png")}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
 <link rel="stylesheet" href="${up}assets/css/fonts.css"><link rel="stylesheet" href="${up}assets/css/cd-ds.css"><link rel="stylesheet" href="${up}assets/css/cd-seo.css">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 </head><body class="cd-seo">
