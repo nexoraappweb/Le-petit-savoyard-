@@ -1,0 +1,44 @@
+OK   T01 commande anonyme : prix et remise calculés en base | NY-000009 total=11609 attendu=11609
+OK   T02 commande de test interdite au public | acces_refuse
+OK   T03 produit de test introuvable dans le parcours public | produit_introuvable
+OK   T04 acceptation des CGV obligatoire | cgv_requises
+OK   T05 pays hors zone refusé | pays_non_livre
+OK   T06 lignes en double cumulées pour le contrôle du stock | stock_insuffisant
+OK   T06b quantité non numérique refusée | quantite_invalide
+OK   T07 paiement test 0,50 € réservé à l'admin et isolé | TEST-000001
+OK   T08 sauvegardes non lisibles par le public | backups=0 publics=2
+OK   T09 un compte ne peut pas devenir administrateur | permission denied for table admins
+OK   T09b un visiteur ne peut pas devenir administrateur | permission denied for table admins
+OK   T10 contenu non modifiable par un visiteur | permission denied for table site_content
+OK   T10b un client ne peut pas marquer une commande payée | OK / pending
+OK   T10c promotions non modifiables | permission denied for table promotions
+OK   T11 file d'e-mails inaccessible au public | permission denied for table email_outbox
+OK   T11b un client ne voit ni la file d'e-mails ni les commandes des autres | emails=0 commandes=0
+OK   T12 suivi : bon jeton = détails, mauvais jeton = rien | NY-000009
+OK   T13 paiement confirmé : payé, stock décrémenté une fois, un seul e-mail | 1er=ok 2e=deja_payee emails=1 stock 8->6
+OK   T14 montant différent de la commande refusé | montant_incoherent
+OK   T14b paiement de test refusé sur une commande réelle | mode_incoherent
+OK   T15 échec : commande annulée, code promo libéré, e-mail | promo 1->1 emails=1
+OK   T15b session périmée ignorée | ancienne_session
+OK   T16 remboursements : partiel, rejoué, total | emails=2
+OK   T17 expédition : e-mail unique avec suivi transporteur | OK emails=1
+OK   T17b un client ne peut pas modifier une expédition | acces_refuse
+OK   T18 suivi limité à 20 essais / 10 min par IP | 20 essais puis trop_de_requetes
+OK   T19 avis refusé sans achat vérifié | achat_requis
+OK   T19b identifiant des auteurs d'avis non lisible | permission denied for table reviews
+OK   T19c lecture publique des avis (colonnes autorisées) | OK
+OK   T20 contact : 5 messages / heure / IP puis blocage | 5 acceptés puis trop_de_requetes
+OK   T21 fonctions de paiement réservées au serveur | permission denied for function svc_payment_succeeded
+OK   T21b secrets internes illisibles | permission denied for function svc_secret_get
+OK   T22 liste des fichiers Storage non publique | OK
+OK   T23 reprise du paiement d'une commande échouée | ok
+OK   T24 fonction grant_owner_admin non exposée | permission denied for function grant_owner_admin
+OK   T25 ancien parcours create_order toujours fonctionnel | OK
+OK   T25b ancien suivi numéro + e-mail toujours fonctionnel | 1
+OK   T26 rétractation : mauvaise identification refusée | commande_introuvable
+OK   T26b rétractation numéro + e-mail : enregistrée, accusé (date, heure, contenu) et alerte admin | {"id": "c5bbc8db-f9e1-47a0-b5aa-daecee012d8b", "ok": true, "recue_le": "2026-12-14T00:44:35.02031+01:00"} ack=1 alerte=1
+OK   T26c rétractation par lien de suivi : double envoi = une seule demande, un seul accusé | {"id": "c5bbc8db-f9e1-47a0-b5aa-daecee012d8b", "ok": true, "deja": true, "recue_le": "2026-12-14T00:44:35.02031+01:00"} demandes=1 accusés=1
+OK   T26d rétractation partielle : produits concernés obligatoires | details_requis
+OK   T26e rétractation refusée sur une commande non payée | commande_non_payee
+OK   T26f demandes de rétractation illisibles par le public | permission denied for table withdrawals
+43/43 tests réussis

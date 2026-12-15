@@ -1,0 +1,27 @@
+Mesures de laboratoire du 14/12/2026 — serveur local HTTP/2 + TLS + gzip (comme GitHub Pages), Chrome, médiane de 3 chargements à froid.
+Mobile : 390x844, réseau 4G lente simulée (150 ms, 1,6 Mbit/s), processeur ralenti 4x. Ordinateur : 1350x940, 40 ms, 10 Mbit/s.
+AVANT = site d'origine (bibliothèque Supabase et polices servies localement pour une comparaison équitable). APRES = version livrée. Données Supabase simulées (contenu réel du 13/12/2026).
+
+## Chargement (LCP, CLS, TBT, poids transféré)
+AVANT mobile index.html#/ {'LCP_ms': 2480, 'CLS': 0.011, 'TBT_ms': 640, 'Ko_transferes': 322, 'Ko_JS': 42, 'protocole': 'h2'}
+AVANT mobile index.html#/produit/ps5-pro {'LCP_ms': 1976, 'CLS': 0, 'TBT_ms': 259, 'Ko_transferes': 322, 'Ko_JS': 42, 'protocole': 'h2'}
+AVANT desktop index.html#/ {'LCP_ms': 1940, 'CLS': 0.003, 'TBT_ms': 31, 'Ko_transferes': 322, 'Ko_JS': 42, 'protocole': 'h2'}
+AVANT desktop index.html#/produit/ps5-pro {'LCP_ms': 1072, 'CLS': 0.003, 'TBT_ms': 6, 'Ko_transferes': 327, 'Ko_JS': 42, 'protocole': 'h2'}
+APRES mobile index.html#/ {'LCP_ms': 2544, 'CLS': 0.015, 'TBT_ms': 904, 'Ko_transferes': 330, 'Ko_JS': 60, 'protocole': 'h2'}
+APRES mobile index.html#/produit/ps5-pro {'LCP_ms': 1884, 'CLS': 0.004, 'TBT_ms': 222, 'Ko_transferes': 330, 'Ko_JS': 60, 'protocole': 'h2'}
+APRES desktop index.html#/ {'LCP_ms': 1640, 'CLS': 0.003, 'TBT_ms': 110, 'Ko_transferes': 330, 'Ko_JS': 60, 'protocole': 'h2'}
+APRES desktop index.html#/produit/ps5-pro {'LCP_ms': 1092, 'CLS': 0.003, 'TBT_ms': 0, 'Ko_transferes': 333, 'Ko_JS': 60, 'protocole': 'h2'}
+
+## Latence d'interaction (approximation de l'INP) : ajout au panier, panier, étape livraison — pire interaction, médiane de 3
+orig_fair {'pire_interaction_ms': 176, 'essais': [104, 176, 200]}
+site {'pire_interaction_ms': 104, 'essais': [104, 96, 136]}
+
+## Apparition du hero avec le vrai contenu (ms) et LCP — 4 chargements
+orig_fair hero(any) [1772, 1874, 1816, 1507] hero(réel) [1772, 2388, 2693, 1507] LCP [3096, 3964, 4000, 2400] | médianes 1794.0 2080.0 3530.0
+site hero(any) [1769, 1762, 1974, 1859] hero(réel) [1769, 2066, 2380, 3133] LCP [2456, 2968, 3352, 2916] | médianes 1814.0 2223.0 2942.0
+
+## Travail par image d'animation (ms cumulées) : 5 s après chargement, puis défilement de 6000 px
+orig_fair {'loop': {'n': 138, 'ms': 1397, 'max': 238.7}, 'anon': {'n': 2, 'ms': 2, 'max': 1}}
+orig_fair défilement {'onS': {'n': 85, 'ms': 10732, 'max': 228.6}, 'loop': {'n': 192, 'ms': 1820, 'max': 49.7}, 'anon': {'n': 170, 'ms': 160, 'max': 11.9}}
+site {'loop': {'n': 147, 'ms': 71, 'max': 12.1}, 'anon': {'n': 9, 'ms': 40, 'max': 20.3}}
+site défilement {'loop': {'n': 216, 'ms': 1448, 'max': 40.2}, 'onS': {'n': 112, 'ms': 645, 'max': 42.1}, 'anon': {'n': 242, 'ms': 183, 'max': 29.1}}
