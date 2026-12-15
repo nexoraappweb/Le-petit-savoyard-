@@ -706,3 +706,27 @@
   const demarrer = () => { run(true); [250, 700, 1500, 2600].forEach((d) => setTimeout(run, d)); };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', demarrer); else setTimeout(demarrer, 0);
 })();
+
+/* =====================================================================================================
+   Logo choisi dans l'administration (onglet « Logo ») : appliqué à chaque affichage de la page.
+   Le code historique cherchait le logo dans window.C, qui n'existe pas (C est une variable interne) :
+   le logo personnalisé était donc enregistré mais jamais affiché. Ici on lit C directement.
+   ===================================================================================================== */
+(() => {
+  const logoPerso = () => { try { return (C && C.images && C.images.Logo) || ''; } catch (_) { return ''; } };
+  const appliquer = () => {
+    const u = logoPerso();
+    if (!u) return;
+    document.querySelectorAll('img[alt="CONSOL DÉPÔT"], .logo img').forEach((i) => {
+      if (i.getAttribute('src') !== u) { i.setAttribute('src', u); i.removeAttribute('srcset'); }
+    });
+  };
+  let attente = false;
+  new MutationObserver(() => {
+    if (attente) return;
+    attente = true;
+    requestAnimationFrame(() => { attente = false; appliquer(); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  appliquer();
+  [300, 900, 2000, 4000].forEach((d) => setTimeout(appliquer, d));
+})();
